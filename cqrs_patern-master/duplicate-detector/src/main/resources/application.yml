@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: duplicate-detector
+  redis:
+    host: localhost
+    port: 6379
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: duplicate-detector-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: co.janpjear.cqrs.dto
+        session.timeout.ms: 30000
+        heartbeat.interval.ms: 10000
+    producer:
+      bootstrap-servers: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      request.timeout.ms: 30000
+      retry.backoff.ms: 500
+    listener:
+      missing-topics-fatal: false
+
+# TTL en segundos para las llaves de Redis (4 horas = 14400 segundos)
+fraud-detection:
+  cedula-ttl: 14400
+
+server:
+  port: 8624

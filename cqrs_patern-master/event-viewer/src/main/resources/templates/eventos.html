@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="light" lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>DATA_REGISTRY - Registros Guardados</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        body {
+            background-color: #f9f9f9;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-primary-fixed": "#1b1b1b",
+                        "inverse-surface": "#303030",
+                        "inverse-primary": "#c6c6c6",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#7e7576",
+                        "tertiary": "#000000",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#4c4546",
+                        "outline-variant": "#cfc4c5",
+                        "primary-fixed": "#e2e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface": "#f9f9f9",
+                        "on-secondary-container": "#616363",
+                        "on-surface": "#1b1b1b",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-container": "#dfe0e0",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "surface-bright": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary-container": "#848484",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "surface-container": "#eeeeee",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary-container": "#1b1b1b",
+                        "surface-container-high": "#e8e8e8",
+                        "on-background": "#1b1b1b",
+                        "on-primary-fixed-variant": "#474747",
+                        "tertiary-container": "#1b1b1b",
+                        "surface-tint": "#5e5e5e",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#848484",
+                        "surface-dim": "#dadada",
+                        "secondary-fixed": "#e2e2e2",
+                        "primary": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "margin-desktop": "64px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "2xl": "128px",
+                        "md": "16px",
+                        "lg": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist", "sans-serif"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "caption": ["Geist", "sans-serif"],
+                        "label-md": ["Geist", "sans-serif"],
+                        "body-lg": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-primary dark:border-outline fixed top-0 left-0 right-0 z-40">
+    <nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-md max-w-7xl mx-auto">
+        <div class="hidden md:flex items-center space-x-lg">
+            <a class="font-label-md text-label-md uppercase tracking-widest transition-colors duration-200 ease-in-out text-secondary dark:text-on-secondary-container hover:bg-primary hover:text-on-primary p-xs" href="http://localhost:8620/compra">ENTRY</a>
+            <a class="font-label-md text-label-md uppercase tracking-widest transition-colors duration-200 ease-in-out text-primary dark:text-on-surface border-b-2 border-primary p-xs" href="/eventos">RECORDS</a>
+        </div>
+        <button class="bg-primary text-on-primary font-label-md text-label-md uppercase tracking-widest px-lg py-sm transition-colors duration-200 ease-in-out hover:bg-surface hover:text-primary border border-primary">
+            EXPORT
+        </button>
+    </nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-2xl pb-2xl min-h-screen max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+    <!-- Header Section -->
+    <section class="mb-xl flex flex-col md:flex-row md:items-end justify-between border-b border-primary pb-md">
+        <div>
+            <h1 class="font-headline-lg text-headline-lg font-bold text-primary mb-xs">Registros Guardados</h1>
+            <p class="font-body-md text-body-md text-secondary">Visualización de datos estructurados del sistema central.</p>
+        </div>
+        <div class="mt-md md:mt-0 font-label-md text-label-md uppercase tracking-widest text-primary bg-surface-container px-md py-xs border border-primary">
+            <span th:if="${filtro}" th:text="'Filtro: ' + ${filtro}" class="block mb-xs text-secondary">Filtro Activo</span>
+            <span th:text="'Total: ' + ${total} + ' Registro' + (${total} != 1 ? 's' : '')">Total: 0 Registros</span>
+        </div>
+    </section>
+    <!-- Table Section -->
+    <section class="bg-surface overflow-x-auto border border-primary">
+        <table class="w-full text-left border-collapse">
+            <thead>
+            <tr class="bg-primary text-on-primary border-b-4 border-primary"><th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">ID BOLETA</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">Nombre</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">Cédula</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">Correo</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">Teléfono</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">Ciudad</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">Puerta</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">Tipo</th>
+                <th class="px-md py-lg font-label-md text-label-md uppercase tracking-widest">INGRESADO EN</th></tr>
+            </thead>
+            <tbody class="divide-y divide-primary">
+            <tr th:if="${#lists.isEmpty(eventos)}" class="text-center">
+                <td colspan="9" class="px-md py-2xl font-body-md text-body-md text-secondary">
+                    No hay registros disponibles
+                </td>
+            </tr>
+            <tr th:each="evento : ${eventos}" class="transition-colors duration-200 hover:bg-surface-container" style="cursor: pointer;">
+                <td class="px-md py-lg font-body-md text-body-md break-all max-w-[200px]" th:text="${evento.boletaId}">UUID</td>
+                <td class="px-md py-lg font-body-md text-body-md" th:text="${evento.nombre}">Nombre</td>
+                <td class="px-md py-lg font-body-md text-body-md" th:text="${evento.cedula}">Cédula</td>
+                <td class="px-md py-lg font-body-md text-body-md" th:text="${evento.correo}">Correo</td>
+                <td class="px-md py-lg font-body-md text-body-md" th:text="${evento.telefono}">Teléfono</td>
+                <td class="px-md py-lg font-body-md text-body-md" th:text="${evento.ciudad}">Ciudad</td>
+                <td class="px-md py-lg font-body-md text-body-md" th:text="${evento.puerta}">Puerta</td>
+                <td class="px-md py-lg font-body-md text-body-md font-bold" th:text="${evento.tipo}">Tipo</td>
+                <td class="px-md py-lg font-body-md text-body-md whitespace-nowrap" th:text="${evento.ingresadoEn}">Timestamp</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- Empty State Interaction (Visual Mockup) -->
+    <div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    </div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-surface border-t border-primary dark:border-outline z-50">
+    <a href="http://localhost:8620/compra" class="flex flex-col items-center justify-center text-primary dark:text-on-surface px-lg py-sm transition-all duration-150 ease-linear hover:bg-primary hover:text-on-primary cursor-pointer w-1/2">
+        <span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+        <span class="font-label-md text-label-md uppercase mt-xs">ENTRY</span>
+    </a>
+    <a href="/eventos" class="flex flex-col items-center justify-center bg-primary text-on-primary dark:bg-on-surface dark:text-surface px-lg py-sm transition-all duration-150 ease-linear w-1/2">
+        <span class="material-symbols-outlined" data-icon="table_chart">table_chart</span>
+        <span class="font-label-md text-label-md uppercase mt-xs">RECORDS</span>
+    </a>
+</nav>
+<script>
+    // Simple micro-interaction for rows
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+            row.style.cursor = 'pointer';
+        });
+    });
+</script>
+</body></html>

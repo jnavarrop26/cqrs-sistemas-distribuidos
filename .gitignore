@@ -1,0 +1,22 @@
+# Compiled
+target/
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Claude Code
+.claude/
+
+# Logs
+logs/
+*.log
+
+# Maven wrapper jar
+!**/src/main/**/target/
+!**/src/test/**/target/

@@ -1,0 +1,29 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://command:command123@command.bkjozwy.mongodb.net/?appName=command
+      database: command
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      group-id: checkin-event-group
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "co.janpjear.cqrs.dto,co.janpjear.cqrs.persistence.entity"
+            type:
+              mapping: "co.janpjear.cqrs.dto.CheckinEvent:co.janpjear.cqrs.persistence.entity.CheckinEvent"
+        session.timeout.ms: 30000
+        heartbeat.interval.ms: 10000
+    properties:
+      request.timeout.ms: 30000
+      retry.backoff.ms: 500
+    listener:
+      missing-topics-fatal: false
+
+server:
+  port: 8622
